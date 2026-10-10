@@ -1,7 +1,7 @@
 export function createHeaderTemplate() {
   const headerRef = document.querySelector("#header");
   if (!headerRef) return;
-  return `
+  headerRef.innerHTML = `
     <header>
         <div class="header__brand">
             <p class="header__logo">Janus Nova</p>
