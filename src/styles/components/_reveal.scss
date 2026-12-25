@@ -45,3 +45,31 @@
     background: radial-gradient(circle, rgba(23, 118, 208, 0.24), transparent 62%);
   }
 }
+
+// Winding line from the hero to the contact form, behind the content
+.scroll-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  // Faint preview of the whole way
+  .scroll-line__track {
+    stroke: var(--color-border);
+  }
+
+  .scroll-line__tip {
+    fill: var(--color-accent);
+    filter: drop-shadow(0 0 8px var(--color-accent));
+  }
+}
