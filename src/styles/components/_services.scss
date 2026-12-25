@@ -77,3 +77,132 @@
     color: var(--color-fg);
   }
 }
+
+// "Ein Motiv, vier Stationen": a line connects the areas and fills while scrolling.
+// --flow-progress is set by src/components/scrollReveal.ts (1 = fully drawn without JavaScript).
+.flow {
+  padding-block: clamp(#{px-to-rem(80)}, 12vw, #{px-to-rem(150)}) 0;
+  scroll-margin-top: px-to-rem(80);
+}
+
+.flow__eyebrow {
+  display: block;
+  font-size: px-to-rem(12);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: px-to-rem(16);
+}
+
+.flow__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(#{px-to-rem(36)}, 5.6vw, #{px-to-rem(68)});
+  line-height: 1.1;
+  margin-bottom: px-to-rem(20);
+}
+
+.flow__intro {
+  max-width: px-to-rem(520);
+  font-size: px-to-rem(18);
+  line-height: 1.7;
+  color: var(--color-muted-light);
+}
+
+.flow__track {
+  --flow-progress: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: px-to-rem(24);
+  margin-top: px-to-rem(64);
+  list-style: none;
+
+  // Line from the first to the last dot
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: px-to-rem(9);
+    left: px-to-rem(9);
+    width: calc((100% - #{px-to-rem(72)}) * 0.75 + #{px-to-rem(72)});
+    height: 2px;
+    background: var(--color-border);
+  }
+
+  &::after {
+    background: var(--gradient-brand);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--flow-progress));
+  }
+
+  @include respond(md) {
+    grid-template-columns: 1fr;
+    gap: px-to-rem(40);
+
+    &::before,
+    &::after {
+      top: px-to-rem(9);
+      left: px-to-rem(9);
+      width: 2px;
+      height: calc(100% - #{px-to-rem(100)});
+    }
+
+    &::after {
+      transform-origin: 50% 0;
+      transform: scaleY(var(--flow-progress));
+    }
+  }
+}
+
+.flow__station {
+  position: relative;
+  padding-top: px-to-rem(48);
+  opacity: 0.35;
+  transition: opacity 0.4s ease;
+
+  // Dot on the line
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: px-to-rem(20);
+    height: px-to-rem(20);
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-bg);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  &.is-reached {
+    opacity: 1;
+
+    &::before {
+      background: var(--color-accent);
+      box-shadow: 0 0 0 px-to-rem(6) rgba(45, 233, 218, 0.18);
+    }
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: px-to-rem(26);
+    margin-bottom: px-to-rem(10);
+  }
+
+  p {
+    font-size: px-to-rem(15);
+    line-height: 1.7;
+    color: var(--color-muted-light);
+  }
+
+  @include respond(md) {
+    padding: 0 0 0 px-to-rem(48);
+  }
+}
+
+// Stations are only dimmed when JavaScript drives the progress
+.flow__track:not(.is-animated) .flow__station {
+  opacity: 1;
+}

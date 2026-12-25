@@ -4,6 +4,8 @@ declare global {
   interface Window {
     dataLayer: unknown[];
     gtag: (...args: unknown[]) => void;
+    // Defined only on pages that use analytics (index.html)
+    setAnalytics?: (enabled: boolean) => void;
   }
 }
 
@@ -51,6 +53,7 @@ const applyConsent = (choice: ConsentChoice): void => {
   if (typeof window.gtag === 'function') {
     window.gtag('consent', 'update', { analytics_storage: choice });
   }
+  window.setAnalytics?.(choice === 'granted');
   if (choice === 'denied') {
     deleteAnalyticsCookies();
   }

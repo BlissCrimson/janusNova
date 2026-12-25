@@ -13,6 +13,12 @@ export function initScrollReveal(): void {
   // Only in-page links can be marked as active (the legal pages link back to index.html)
   const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]')];
 
+  const flowTrack = document.querySelector<HTMLElement>('.flow__track');
+  const flowStations = document.querySelectorAll<HTMLElement>('.flow__station');
+  if (!reduceMotion) {
+    flowTrack?.classList.add('is-animated');
+  }
+
   const handleScroll = (): void => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     progressBar.style.transform = `scaleX(${maxScroll > 0 ? window.scrollY / maxScroll : 0})`;
@@ -23,6 +29,17 @@ export function initScrollReveal(): void {
         const isStatic = getComputedStyle(element).position === 'static';
         const offset = isStatic ? 0 : window.scrollY * Number(element.dataset.parallax);
         element.style.transform = `translate3d(0, ${offset}px, 0)`;
+      });
+    }
+
+    if (flowTrack && !reduceMotion) {
+      // 0 when the track enters the lower part of the viewport, 1 half a screen later
+      const top = flowTrack.getBoundingClientRect().top;
+      const progress = Math.min(Math.max((window.innerHeight * 0.85 - top) / (window.innerHeight * 0.5), 0), 1);
+      flowTrack.style.setProperty('--flow-progress', String(progress));
+      flowStations.forEach((station, index) => {
+        const threshold = index / Math.max(flowStations.length - 1, 1);
+        station.classList.toggle('is-reached', progress > 0 && progress >= threshold * 0.98);
       });
     }
 

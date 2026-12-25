@@ -58,3 +58,8 @@
 ## 2026-12-25 (Schriften lokal eingebunden)
 - Neu: src/assets/fonts/ (Fraunces normal/italic und Outfit, jeweils latin und latin-ext, woff2), @font-face in src/styles/base/_typography.scss.
 - Google-Fonts-Links aus index.html, impressum.html und datenschutz.html entfernt.
+
+## 2026-12-25 (Cookie-Banner: Analytics erst nach Zustimmung; Leitidee "ein Motiv, vier Wege")
+- index.html / src/utils/consent.ts: gtag.js wird erst nach "Akzeptieren" (bzw. gespeicherter Zustimmung) geladen; bei Widerruf wird das Tracking deaktiviert (ga-disable).
+- index.html: neue Hero-Überschrift "Ein Motiv. Jede Fläche.", neuer Abschnitt "zusammenspiel" mit vier Stationen, Leistungen-Überschrift "Eine Werkstatt. Vier Wege.", 3D-Druck um Kundenlogos & Werbeartikel ergänzt.
+- Stile des neuen Abschnitts in components/_services.scss, Scroll-Linie in components/scrollReveal.ts.

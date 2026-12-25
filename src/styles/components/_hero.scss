@@ -17,7 +17,7 @@
 
 .hero__logo {
   position: absolute;
-  right: 0;
+  right: px-to-rem(32);
   top: 50%;
   width: min(42vw, #{px-to-rem(540)});
   height: auto;
