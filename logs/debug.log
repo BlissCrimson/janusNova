@@ -54,3 +54,7 @@
 - Header-Tagline auf allen Seiten: "Textil · Folie · Web · 3D-Druck".
 - Verifiziert: pnpm install --frozen-lockfile (nur Cloud-Umgebung, mit Zustimmung), pnpm build erfolgreich (Sass-Deprecation-Warnungen zu map-get/@import bleiben), Screenshots Desktop und Mobil.
 - Offen: Platzhalter im Impressum; Datenschutzerklärung nennt Google Fonts, Hosting-Logfiles und ALL-INKL-Banner nicht.
+
+## 2026-12-25 (Schriften lokal eingebunden)
+- Neu: src/assets/fonts/ (Fraunces normal/italic und Outfit, jeweils latin und latin-ext, woff2), @font-face in src/styles/base/_typography.scss.
+- Google-Fonts-Links aus index.html, impressum.html und datenschutz.html entfernt.
