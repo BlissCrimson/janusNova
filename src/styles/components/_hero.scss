@@ -2,15 +2,37 @@
 @use '../abstracts' as *;
 
 .hero {
-  min-height: 100vh;
+  position: relative;
+  min-height: min(calc(100vh - #{px-to-rem(88)}), #{px-to-rem(900)});
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-bottom: px-to-rem(48);
+  padding-block: px-to-rem(32) px-to-rem(48);
   scroll-margin-top: px-to-rem(80);
 
   @include respond(md) {
     min-height: auto;
+  }
+}
+
+.hero__logo {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: min(42vw, #{px-to-rem(540)});
+  height: auto;
+  translate: 0 -50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: hero-fade 1.2s ease 0.3s backwards;
+
+  @include respond(md) {
+    position: static;
+    order: -1;
+    align-self: center;
+    width: min(70vw, #{px-to-rem(320)});
+    translate: none;
+    margin-bottom: px-to-rem(24);
   }
 }
 
@@ -24,24 +46,66 @@
   font-size: px-to-rem(12);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-gold);
+  color: var(--color-accent);
   margin-bottom: px-to-rem(16);
 }
 
 .hero__title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: px-to-rem(64);
-  line-height: 1.1;
-  margin-bottom: px-to-rem(24);
+  font-size: clamp(#{px-to-rem(52)}, min(11vw, 13vh), #{px-to-rem(128)});
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-bottom: px-to-rem(28);
 
   em {
     font-style: italic;
-    color: var(--color-gold);
+  }
+}
+
+// Each line slides up out of its own clipping box
+.hero__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+
+  > * {
+    display: block;
+    width: fit-content;
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
+    animation: hero-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
 
-  @include respond(md) {
-    font-size: px-to-rem(42);
+  &:nth-child(2) > * {
+    animation-delay: 0.15s;
+  }
+
+  &:nth-child(3) {
+    position: relative;
+
+    > * {
+      animation-delay: 0.3s;
+    }
+  }
+}
+
+.hero__subtext,
+.hero__ctas,
+.hero__meta {
+  animation: hero-fade 0.9s ease 0.55s backwards;
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
   }
 }
 

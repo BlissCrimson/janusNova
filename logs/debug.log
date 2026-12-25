@@ -42,3 +42,15 @@
 - Design aus Branch first-design (Dateien, kein Merge der Historie) auf master übertragen: src/components/{nav,contactForm}.ts, src/styles/{abstracts,base,layout,themes}, src/styles/components/{header,nav,button,hero,services,techniques,about,contact,footer}, tsconfig.json (exclude docs/dist/node_modules). pnpm-lock.yaml bewusst nicht übernommen (package.json unverändert).
 - Zusammengeführt: index.html und impressum.html (first-design-Struktur + gtag/Consent-Mode-Snippet und Footer-Links Datenschutz/Cookie-Einstellungen), datenschutz.html (Header/Footer/Fonts an neues Design angeglichen), src/main.ts (initNav, initContactForm, initConsent), src/styles/components/_index.scss (alle Design-Komponenten + consent-banner).
 - Impressum-Tagline an index.html angeglichen ("Textilveredelung und Webdesign" statt "Folienherstellung").
+
+## 2026-12-25 (Redesign mit Scroll-Animationen, Branch claude/project-thread-lchm6a)
+- Farben auf das Logo umgestellt (Blau-Türkis auf Schwarz): themes/_firstTheme.scss, Farbtokens --color-gold* durch --color-accent* ersetzt.
+- Neu: src/assets/logo.jpg (zugeschnittenes Logo), eingebunden im Header aller drei Seiten und im Hero.
+- Neu: src/components/scrollReveal.ts (Fortschrittsbalken, Parallax, aktiver Menüpunkt, Einblenden beim Scrollen), in src/main.ts initialisiert.
+- Neu: src/styles/components/_reveal.scss, in components/_index.scss registriert.
+- Design: schwebender Header mit Glas-Effekt, abgerundete Karten, größere Überschriften, Button-, Formular-, Footer- und Cookie-Banner-Stile angepasst; Randabstände für Impressum und Datenschutz (layout/_container.scss); gemeinsames card-Mixin.
+- Navigation: <button><a> durch <a> ersetzt; Burger-Menü jetzt auch auf Impressum und Datenschutz.
+- Inhalte index.html: vier Leistungsbereiche (neu: Folienzuschnitt ohne Montage und ohne Farbdruck, 3D-Druck); Textil mit Plotterzuschnitt, Transferpresse und Bleach-Design; Direktdruck und Lieferzeiten entfernt; Kontaktformular-Auswahl erweitert; Tippfehler "wunsch Design" korrigiert; alte auskommentierte Leistungskarten entfernt.
+- Header-Tagline auf allen Seiten: "Textil · Folie · Web · 3D-Druck".
+- Verifiziert: pnpm install --frozen-lockfile (nur Cloud-Umgebung, mit Zustimmung), pnpm build erfolgreich (Sass-Deprecation-Warnungen zu map-get/@import bleiben), Screenshots Desktop und Mobil.
+- Offen: Platzhalter im Impressum; Datenschutzerklärung nennt Google Fonts, Hosting-Logfiles und ALL-INKL-Banner nicht.

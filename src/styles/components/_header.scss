@@ -3,32 +3,55 @@
 
 header {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: px-to-rem(12);
+  left: px-to-rem(12);
+  right: px-to-rem(12);
   z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: px-to-rem(20) px-to-rem(32);
-  background-color: transparent;
-  border-bottom: 1px solid transparent;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  flex-wrap: wrap;
+  gap: px-to-rem(16);
+  padding: px-to-rem(16) px-to-rem(24);
+  border: 1px solid transparent;
+  border-radius: px-to-rem(40);
+  transition: padding 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
 
   &.scrolled {
-    background-color: var(--color-bg);
-    border-bottom-color: var(--color-border);
+    padding-block: px-to-rem(9);
+    background-color: rgba(2, 10, 16, 0.74);
+    border-color: var(--color-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 
-  @include respond(sm) {
-    padding: px-to-rem(16) px-to-rem(20);
+  &:has(nav.is-open) {
+    background-color: var(--color-surface-alt);
+    border-color: var(--color-border);
+  }
+
+  @include respond(md) {
+    padding-inline: px-to-rem(16);
+    border-radius: px-to-rem(24);
   }
 }
 
 .header__brand {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: px-to-rem(10);
   line-height: 1.2;
+
+  // Screen blending hides the black background of the logo image
+  .header__mark {
+    width: auto;
+    height: px-to-rem(42);
+    mix-blend-mode: screen;
+
+    @include respond(sm) {
+      height: px-to-rem(32);
+    }
+  }
 
   .header__logo {
     font-family: var(--font-display);
@@ -39,9 +62,9 @@ header {
 
   .header__tagline {
     font-family: var(--font-body);
-    font-size: px-to-rem(11);
+    font-size: px-to-rem(10);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-accent);
   }
 }

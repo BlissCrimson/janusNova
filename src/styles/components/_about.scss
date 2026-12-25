@@ -2,7 +2,7 @@
 @use '../abstracts' as *;
 
 .about {
-  padding-block: px-to-rem(96);
+  padding-block: clamp(#{px-to-rem(80)}, 12vw, #{px-to-rem(150)});
   scroll-margin-top: px-to-rem(80);
 }
 
@@ -16,19 +16,20 @@
   font-size: px-to-rem(12);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-gold);
+  color: var(--color-accent);
   margin-bottom: px-to-rem(16);
 }
 
 .about__title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: px-to-rem(36);
+  font-size: clamp(#{px-to-rem(36)}, 5.6vw, #{px-to-rem(68)});
+  line-height: 1.1;
   margin-bottom: px-to-rem(24);
 
   em {
     font-style: italic;
-    color: var(--color-gold);
+    color: var(--color-accent);
   }
 }
 
@@ -39,9 +40,10 @@
   margin-bottom: px-to-rem(32);
 
   span {
-    font-size: px-to-rem(15);
-    line-height: 1.75;
-    color: var(--color-muted-light);
+    font-size: clamp(#{px-to-rem(18)}, 2.2vw, #{px-to-rem(26)});
+    font-weight: 300;
+    line-height: 1.55;
+    color: var(--color-fg);
   }
 }
 
@@ -52,7 +54,9 @@
 
   span {
     display: block;
-    font-size: px-to-rem(13);
+    padding-top: px-to-rem(14);
+    border-top: 2px solid var(--color-accent);
+    font-size: px-to-rem(14);
     color: var(--color-fg);
   }
 }
