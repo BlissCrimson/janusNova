@@ -67,3 +67,6 @@
 ## 2026-12-25 (Geschwungene Scroll-Linie)
 - Statt der waagerechten Linie im Abschnitt "zusammenspiel" läuft eine geschwungene SVG-Linie von der Startseite bis zum Button "Anfrage senden" mit (components/scrollReveal.ts, Stile in components/_reveal.scss).
 - Die vier Stationen stehen abwechselnd links und rechts (components/_services.scss).
+
+## 2026-12-25 (Linie weicher)
+- components/scrollReveal.ts: sanfte Welle mit geringem Ausschlag statt weiter Schwünge; Stationen (components/_services.scss, index.html: .flow__dot) liegen an den Wendepunkten. Textschatten für Lesbarkeit in components/_reveal.scss.

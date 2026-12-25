@@ -59,8 +59,9 @@
   path {
     fill: none;
     stroke: var(--color-accent);
-    stroke-width: 2;
+    stroke-width: 1.5;
     stroke-linecap: round;
+    opacity: 0.65;
   }
 
   // Faint preview of the whole way
@@ -71,5 +72,23 @@
   .scroll-line__tip {
     fill: var(--color-accent);
     filter: drop-shadow(0 0 8px var(--color-accent));
+  }
+}
+
+// Dark halo keeps text readable where the line passes behind it
+.flow,
+.services,
+.techniques,
+.about,
+.contact {
+  h2,
+  h3,
+  p {
+    text-shadow: 0 0 6px var(--color-bg), 0 0 14px var(--color-bg);
+  }
+
+  // A shadow would darken the gradient words
+  h2 em {
+    text-shadow: none;
   }
 }

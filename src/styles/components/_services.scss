@@ -112,49 +112,66 @@
 .flow__track {
   display: flex;
   flex-direction: column;
-  gap: px-to-rem(120);
-  margin-top: px-to-rem(120);
+  gap: px-to-rem(48);
+  margin-top: px-to-rem(96);
   list-style: none;
 
   @include respond(md) {
-    gap: px-to-rem(80);
-    margin-top: px-to-rem(80);
+    gap: px-to-rem(56);
+    margin-top: px-to-rem(64);
   }
 }
 
-// Stations alternate between the left and right side so the line can swing between them
+// Stations sit alternately left and right of the page center, where the wave turns
 .flow__station {
+  --wave-offset: #{px-to-rem(80)};
   position: relative;
-  width: min(100%, #{px-to-rem(440)});
-  padding-left: px-to-rem(48);
+  width: min(#{px-to-rem(360)}, calc(50% - var(--wave-offset)));
   transition: opacity 0.4s ease;
 
-  &:nth-child(even) {
+  &:nth-child(odd) {
     align-self: flex-end;
-    padding: 0 px-to-rem(48) 0 0;
+    margin-right: calc(50% + var(--wave-offset));
+    padding-right: px-to-rem(48);
     text-align: right;
 
-    &::before {
-      left: auto;
+    .flow__dot {
       right: 0;
     }
   }
 
-  // Dot on the line
-  &::before {
-    content: '';
-    position: absolute;
-    top: px-to-rem(6);
-    left: 0;
-    width: px-to-rem(20);
-    height: px-to-rem(20);
-    border: 2px solid var(--color-accent);
-    border-radius: 50%;
-    background: var(--color-bg);
-    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+  &:nth-child(even) {
+    align-self: flex-start;
+    margin-left: calc(50% + var(--wave-offset));
+    padding-left: px-to-rem(48);
+
+    .flow__dot {
+      left: 0;
+    }
   }
 
-  &.is-reached::before {
+  // Phone: one column next to the line in the left margin
+  @include respond(md) {
+    width: 100%;
+
+    &:nth-child(n) {
+      align-self: stretch;
+      margin: 0;
+      padding: 0 0 0 px-to-rem(40);
+      text-align: left;
+    }
+
+    &:nth-child(odd) .flow__dot {
+      left: px-to-rem(-12);
+      right: auto;
+    }
+
+    &:nth-child(even) .flow__dot {
+      left: 0;
+    }
+  }
+
+  &.is-reached .flow__dot {
     background: var(--color-accent);
     box-shadow: 0 0 0 px-to-rem(6) rgba(45, 233, 218, 0.18);
   }
@@ -170,6 +187,17 @@
     line-height: 1.7;
     color: var(--color-muted-light);
   }
+}
+
+.flow__dot {
+  position: absolute;
+  top: px-to-rem(6);
+  width: px-to-rem(20);
+  height: px-to-rem(20);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-bg);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 // Stations are only dimmed while the line has not reached them yet

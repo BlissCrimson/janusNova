@@ -69,15 +69,15 @@ function getPosition(element: HTMLElement): Point {
   return position;
 }
 
-// Smooth curve with vertical tangents, so the line swings from side to side
+// Sine-like curve: vertical tangents at every turning point give a soft, even wave
 function buildPath(points: Point[]): string {
   return points.reduce((path, point, index) => {
     const previous = points[index - 1];
     if (!previous) {
       return `M ${point.x} ${point.y}`;
     }
-    const middle = (previous.y + point.y) / 2;
-    return `${path} C ${previous.x} ${middle}, ${point.x} ${middle}, ${point.x} ${point.y}`;
+    const bend = (point.y - previous.y) * 0.37;
+    return `${path} C ${previous.x} ${previous.y + bend}, ${point.x} ${point.y - bend}, ${point.x} ${point.y}`;
   }, '');
 }
 
@@ -85,13 +85,10 @@ function buildPath(points: Point[]): string {
 // Returns null on pages without the flow section (Impressum, Datenschutz).
 function createScrollLine(reduceMotion: boolean): { update: () => void } | null {
   const hero = document.querySelector<HTMLElement>('.hero');
-  const flow = document.querySelector<HTMLElement>('.flow');
   const track = document.querySelector<HTMLElement>('.flow__track');
   const stations = [...document.querySelectorAll<HTMLElement>('.flow__station')];
-  const contact = document.querySelector<HTMLElement>('.contact');
   const button = document.querySelector<HTMLElement>('.contact__form button');
-  const sections = [...document.querySelectorAll<HTMLElement>('.services, .techniques, .about')];
-  if (!hero || !flow || !track || !contact || !button) {
+  if (!hero || !track || !button) {
     return null;
   }
 
@@ -144,42 +141,44 @@ function createScrollLine(reduceMotion: boolean): { update: () => void } | null 
 
   const layout = (): void => {
     const pageWidth = document.documentElement.clientWidth;
-    const flowContent = flow.firstElementChild as HTMLElement;
-    // Sides of the centered content column
-    const left = getPosition(flowContent).x + 10;
-    const right = pageWidth - left;
+    const isNarrow = pageWidth <= 768;
+    // Desktop: gentle wave around the page center. Phone: small wave in the left margin.
+    const axis = isNarrow ? 11 : pageWidth / 2;
+    const amplitude = isNarrow ? 6 : Math.min(pageWidth * 0.17, 220);
+    const waveLength = isNarrow ? 420 : 650;
 
-    const points: Point[] = [];
-    const run = (x: number, top: number, bottom: number): void => {
-      points.push({ x, y: top }, { x, y: bottom });
-    };
+    const heroBottom = getPosition(hero).y + hero.offsetHeight;
+    const points: Point[] = [{ x: axis + amplitude, y: heroBottom - 40 }];
 
-    const flowTop = getPosition(flow).y;
-    run(right, getPosition(hero).y + hero.offsetHeight - 80, getPosition(track).y - 100);
-
-    stationHeights = [];
-    stations.forEach((station, index) => {
+    // The station dots are turning points of the wave
+    stationHeights = stations.map((station, index) => {
       const position = getPosition(station);
-      const x = index % 2 === 0 ? position.x + 10 : position.x + station.offsetWidth - 10;
-      const dotY = position.y + 16;
-      stationHeights.push(dotY);
-      run(x, dotY, position.y + station.offsetHeight);
+      const isEven = index % 2 === 1;
+      const dot = station.querySelector<HTMLElement>('.flow__dot');
+      const dotPosition = dot ? getPosition(dot) : position;
+      const y = dotPosition.y + (dot?.offsetHeight ?? 0) / 2;
+      const x = dot ? dotPosition.x + dot.offsetWidth / 2 : position.x + (isEven ? station.offsetWidth : 0);
+      points.push({ x, y });
+      return y;
     });
 
-    sections.forEach((section, index) => {
-      const top = getPosition(section).y;
-      const padding = parseFloat(getComputedStyle(section).paddingTop);
-      run(index % 2 === 0 ? left : right, top + padding, top + section.offsetHeight - padding);
-    });
-
-    // Down the right side of the contact section, then into the send button
+    // Spread even waves between the last station and the send button
     const buttonPosition = getPosition(button);
     const buttonY = buttonPosition.y + button.offsetHeight / 2;
-    const contactTop = getPosition(contact).y + parseFloat(getComputedStyle(contact).paddingTop);
-    run(right, contactTop, Math.max(contactTop, buttonY - 160));
-    const path = `${buildPath(points)} C ${right} ${buttonY}, ${right} ${buttonY}, ${buttonPosition.x + button.offsetWidth + 16} ${buttonY}`;
+    const waveStart = points[points.length - 1]?.y ?? heroBottom;
+    const waveEnd = buttonY - (isNarrow ? 120 : 300);
+    const waves = Math.max(1, Math.round((waveEnd - waveStart) / waveLength));
+    for (let wave = 1; wave <= waves; wave += 1) {
+      const direction = wave % 2 === 1 ? -1 : 1;
+      points.push({ x: axis + direction * amplitude, y: waveStart + ((waveEnd - waveStart) * wave) / waves });
+    }
 
-    svg.setAttribute('height', String(Math.max(buttonY + 20, flowTop)));
+    // Final soft bend into the send button
+    const last = points[points.length - 1] ?? { x: axis, y: waveEnd };
+    const targetX = isNarrow ? buttonPosition.x - 2 : buttonPosition.x + button.offsetWidth + 16;
+    const path = `${buildPath(points)} C ${last.x} ${buttonY - (buttonY - last.y) * 0.3}, ${last.x} ${buttonY}, ${targetX} ${buttonY}`;
+
+    svg.setAttribute('height', String(buttonY + 20));
     background.setAttribute('d', path);
     line.setAttribute('d', path);
 
