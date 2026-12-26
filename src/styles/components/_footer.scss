@@ -11,11 +11,23 @@ footer {
   font-size: px-to-rem(13);
   color: var(--color-footer-muted);
 
+  button {
+    font: inherit;
+    color: var(--color-footer-muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+
   a {
     color: var(--color-footer-muted);
 
     &:hover {
-      color: var(--color-gold);
+      color: var(--color-accent);
     }
   }
 }

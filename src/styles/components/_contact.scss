@@ -2,7 +2,7 @@
 @use '../abstracts' as *;
 
 .contact {
-  padding-block: px-to-rem(96);
+  padding-block: clamp(#{px-to-rem(80)}, 12vw, #{px-to-rem(150)});
   scroll-margin-top: px-to-rem(80);
 }
 
@@ -22,19 +22,20 @@
   font-size: px-to-rem(12);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-gold);
+  color: var(--color-accent);
   margin-bottom: px-to-rem(16);
 }
 
 .contact__title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: px-to-rem(36);
+  font-size: clamp(#{px-to-rem(36)}, 5.6vw, #{px-to-rem(68)});
+  line-height: 1.1;
   margin-bottom: px-to-rem(20);
 
   em {
     font-style: italic;
-    color: var(--color-gold);
+    color: var(--color-accent);
   }
 }
 
@@ -55,7 +56,7 @@
     font-size: px-to-rem(12);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-accent);
     margin-bottom: px-to-rem(4);
   }
 
@@ -88,14 +89,19 @@
     font-family: var(--font-body);
     font-size: px-to-rem(15);
     color: var(--color-fg);
-    background-color: var(--color-surface);
+    background-color: var(--color-surface-solid);
+    border-radius: px-to-rem(14);
     border: 1px solid var(--color-border);
     padding: px-to-rem(12) px-to-rem(14);
 
     &:focus {
       outline: none;
-      border-color: var(--color-gold);
+      border-color: var(--color-accent);
     }
+  }
+
+  .button--primary {
+    align-self: flex-start;
   }
 
   textarea {

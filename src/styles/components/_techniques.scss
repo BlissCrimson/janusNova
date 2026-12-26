@@ -2,7 +2,7 @@
 @use '../abstracts' as *;
 
 .techniques {
-  padding-block: px-to-rem(96);
+  padding-block: clamp(#{px-to-rem(80)}, 12vw, #{px-to-rem(150)});
   scroll-margin-top: px-to-rem(80);
 }
 
@@ -16,25 +16,36 @@
   }
 }
 
+.techniques__intro-col {
+  position: sticky;
+  top: px-to-rem(130);
+  align-self: start;
+
+  @include respond(md) {
+    position: static;
+  }
+}
+
 .techniques__eyebrow {
   display: block;
   font-family: var(--font-body);
   font-size: px-to-rem(12);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-gold);
+  color: var(--color-accent);
   margin-bottom: px-to-rem(16);
 }
 
 .techniques__title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: px-to-rem(36);
+  font-size: clamp(#{px-to-rem(36)}, 5.6vw, #{px-to-rem(68)});
+  line-height: 1.1;
   margin-bottom: px-to-rem(20);
 
   em {
     font-style: italic;
-    color: var(--color-gold);
+    color: var(--color-accent);
   }
 }
 
@@ -47,8 +58,7 @@
 .techniques__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background-color: var(--color-border);
+  gap: px-to-rem(20);
 
   @include respond(sm) {
     grid-template-columns: 1fr;
@@ -56,18 +66,13 @@
 }
 
 .technique-card {
-  background-color: var(--color-surface);
-  padding: px-to-rem(28) px-to-rem(24);
-  transition: background-color 0.2s ease;
-
-  &:hover {
-    background-color: var(--color-surface-2);
-  }
+  @include card;
+  padding: px-to-rem(30) px-to-rem(26);
 }
 
 .technique-card__icon {
   display: block;
-  color: var(--color-gold);
+  color: var(--color-accent);
   font-size: px-to-rem(20);
   margin-bottom: px-to-rem(12);
 }

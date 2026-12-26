@@ -6,13 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Janus Nova</title>
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Outfit:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <!-- Google tag (gtag.js) with Consent Mode v2: everything denied until the visitor decides -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BTW5YLC2SC"></script>
+    <!-- Google tag (gtag.js): nothing is loaded from Google until the visitor accepts -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
@@ -21,28 +15,48 @@
         try { storedConsent = localStorage.getItem('consent'); } catch (e) { }
 
         gtag('consent', 'default', {
-            analytics_storage: storedConsent === 'granted' ? 'granted' : 'denied',
+            analytics_storage: 'denied',
             ad_storage: 'denied',
             ad_user_data: 'denied',
             ad_personalization: 'denied'
         });
-        gtag('js', new Date());
-        gtag('config', 'G-BTW5YLC2SC');
+
+        var analyticsLoaded = false;
+        window.setAnalytics = function (enabled) {
+            // Also stops an already loaded tag after the visitor revokes consent
+            window['ga-disable-G-BTW5YLC2SC'] = !enabled;
+            if (!enabled || analyticsLoaded) return;
+            analyticsLoaded = true;
+            gtag('js', new Date());
+            gtag('config', 'G-BTW5YLC2SC');
+            var script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-BTW5YLC2SC';
+            document.head.appendChild(script);
+        };
+
+        if (storedConsent === 'granted') {
+            gtag('consent', 'update', { analytics_storage: 'granted' });
+            window.setAnalytics(true);
+        }
     </script>
 </head>
 
 <body>
     <header>
         <div class="header__brand">
+            <img class="header__mark" src="/src/assets/logo.jpg" alt="" width="62" height="42">
+            <div>
             <p class="header__logo">Janus Nova</p>
-            <span class="header__tagline">Textilveredelung und Webdesign</span>
+            <span class="header__tagline">Textil · Folie · Web · 3D-Druck</span>
+            </div>
         </div>
         <nav>
-            <button class="button button__nav"><a href="#hero">Home</a></button>
-            <button class="button button__nav"><a href="#leistungen">Leistungen</a></button>
-            <button class="button button__nav"><a href="#techniken">Techniken</a></button>
-            <button class="button button__nav"><a href="#ueber-uns">Über uns</a></button>
-            <button class="button button__nav"><a href="#kontakt">Kontakt</a></button>
+            <a href="#hero">Home</a>
+            <a href="#leistungen">Leistungen</a>
+            <a href="#techniken">Techniken</a>
+            <a href="#ueber-uns">Über uns</a>
+            <a href="#kontakt">Kontakt</a>
         </nav>
         <button class="nav__burger" type="button" aria-expanded="false" aria-label="Menü öffnen">
             <span></span>
@@ -54,9 +68,12 @@
     <section id="hero" class="hero container">
         <div class="hero__content">
             <span class="hero__eyebrow">Werbeagentur · Nordfriesland</span>
-            <h1 class="hero__title">Stoff.<br><em>Digital.</em><br>Wirkung.</h1>
-            <p class="hero__subtext">Janus Nova verleiht Textilien und dem Internet eine Stimme. Wir verbinden
-                handwerkliche Präzision mit materialgerechter Veredelung — von der Idee bis zum wunsch Design.</p>
+            <h1 class="hero__title">
+                <span class="hero__line"><span>Ein Motiv.</span></span>
+                <span class="hero__line"><em>Jede Fläche.</em></span>
+            </h1>
+            <p class="hero__subtext">Ihr Logo auf Kleidung, als Zuschnitt für Schaufenster und Fahrzeug, als
+                3D-Druck und im Netz. Alles aus einer Hand.</p>
             <div class="hero__ctas">
                 <a class="button--primary" href="#leistungen">Leistungen</a>
                 <a class="button--outline" href="#kontakt">Anfrage stellen</a>
@@ -64,60 +81,78 @@
             <p class="hero__meta">Eigene Werkstatt in Nordfriesland · Kleine und große Stückzahlen · Direkter Draht
                 zum Inhaber</p>
         </div>
+        <img class="hero__logo" src="/src/assets/logo.jpg" alt="Janus Nova Logo" width="581" height="401" data-parallax="0.3">
+    </section>
+
+    <section id="zusammenspiel" class="flow" aria-label="So greift es ineinander">
+        <div class="container">
+            <div data-reveal>
+                <span class="flow__eyebrow">So greift es ineinander</span>
+                <h2 class="flow__title">Ein Motiv. <em>Vier Stationen.</em></h2>
+                <p class="flow__intro">Einmal gestaltet, mehrfach eingesetzt: Ihr Logo läuft durch alle Bereiche, damit
+                    Ihr Auftritt zusammenpasst.</p>
+            </div>
+            <ol class="flow__track">
+                <li class="flow__station">
+                    <span class="flow__dot" aria-hidden="true"></span>
+                    <h3>Textil</h3>
+                    <p>Wir schneiden Ihr Motiv mit dem Plotter und bringen es mit der Transferpresse auf Ihre Kleidung.</p>
+                </li>
+                <li class="flow__station">
+                    <span class="flow__dot" aria-hidden="true"></span>
+                    <h3>Folie</h3>
+                    <p>Dasselbe Motiv als Zuschnitt für Schaufenster und Fahrzeug, zur eigenen Anbringung.</p>
+                </li>
+                <li class="flow__station">
+                    <span class="flow__dot" aria-hidden="true"></span>
+                    <h3>3D-Druck</h3>
+                    <p>Ihr Logo als 3D-gedrucktes Teil, zum Beispiel als Werbeartikel.</p>
+                </li>
+                <li class="flow__station">
+                    <span class="flow__dot" aria-hidden="true"></span>
+                    <h3>Web</h3>
+                    <p>Und auf Ihrer Website, passend zu allem, was Sie tragen und zeigen.</p>
+                </li>
+            </ol>
+        </div>
     </section>
 
     <section id="leistungen" class="services" aria-label="Leistungen">
         <div class="container">
-            <div class="services__header">
+            <div class="services__header" data-reveal>
                 <span class="services__eyebrow">Was wir tun</span>
-                <h2 class="services__title">Zwei Disziplinen. <em>Ein Anspruch.</em></h2>
+                <h2 class="services__title">Eine Werkstatt. <em>Vier Wege.</em></h2>
             </div>
             <div class="services__grid">
-                <div class="service-card">
+                <div class="service-card" data-reveal>
                     <span class="service-card__tagline">Stoff als Markenbotschafter</span>
                     <h3 class="service-card__title">Textilveredelung</h3>
                     <p class="service-card__text">Wir veredeln Textilien aller Art — von Workwear bis Teamkleidung, von
                         Lifestyle-Apparel bis Merchandising. Jedes Kleidungsstück wird zum Träger Ihrer Markenidentität.
                     </p>
                     <ul class="service-card__list">
-                        <li>Transferdruck (Flex &amp; Flock)</li>
-                        <li>Thermotransfer</li>
-                        <li>Flockdruck in Sonderfarben</li>
-                        <li>Direktdruck auf Textil</li>
+                        <li>Zuschnitt mit dem Schneidplotter</li>
+                        <li>Flex- und Flockfolie</li>
+                        <li>Aufbringen mit der Transferpresse</li>
+                        <li>Bleach-Design</li>
                         <li>Retroreflektierende Veredelung</li>
                         <li>Puff-Effekte &amp; 3D-Optik</li>
                     </ul>
                 </div>
-                <!-- <div class="service-card">
-                <span class="service-card__tagline">Präzision im Zuschnitt</span>
-                <h3 class="service-card__title">Folienherstellung</h3>
-                <p class="service-card__text">Wir schneiden Vinyl-, Transfer- und Spezialfolien für Textilien,
-                    Fahrzeuge, Schaufenster und Innenräume passgenau zu und bringen sie anwendungsfertig auf
-                    Transferfolie auf. Versandfertig verpackt, bereit für Ihre eigene Applikation.</p>
-                <ul class="service-card__list">
-                    <li>Vinylfolie (Schneidplotter)</li>
-                    <li>Transferfolie &amp; Hotfix</li>
-                    <li>Zuschnitt für Fahrzeugbeschriftung</li>
-                    <li>Zuschnitt für Schaufensterbeschriftung</li>
-                    <li>Spiegelfolie &amp; Chrom-Optik</li>
-                    <li>Retroreflektierende Folie</li>
-                </ul>
-            </div> --><!-- <div class="service-card">
-                <span class="service-card__tagline">Präzision im Zuschnitt</span>
-                <h3 class="service-card__title">Folienherstellung</h3>
-                <p class="service-card__text">Wir schneiden Vinyl-, Transfer- und Spezialfolien für Textilien,
-                    Fahrzeuge, Schaufenster und Innenräume passgenau zu und bringen sie anwendungsfertig auf
-                    Transferfolie auf. Versandfertig verpackt, bereit für Ihre eigene Applikation.</p>
-                <ul class="service-card__list">
-                    <li>Vinylfolie (Schneidplotter)</li>
-                    <li>Transferfolie &amp; Hotfix</li>
-                    <li>Zuschnitt für Fahrzeugbeschriftung</li>
-                    <li>Zuschnitt für Schaufensterbeschriftung</li>
-                    <li>Spiegelfolie &amp; Chrom-Optik</li>
-                    <li>Retroreflektierende Folie</li>
-                </ul>
-            </div> -->
-                <div class="service-card">
+                <div class="service-card" data-reveal>
+                    <span class="service-card__tagline">Präzision im Zuschnitt</span>
+                    <h3 class="service-card__title">Folienzuschnitt</h3>
+                    <p class="service-card__text">Wir schneiden Folien für Schaufenster und Fahrzeuge passgenau zu und
+                        bringen sie anwendungsfertig auf Transferfolie auf. Die Montage übernehmen wir nicht. Farbig
+                        bedruckte Folien bieten wir nicht an.</p>
+                    <ul class="service-card__list">
+                        <li>Zuschnitte für Schaufenster</li>
+                        <li>Zuschnitte für Fahrzeuge</li>
+                        <li>Vinylfolie (Schneidplotter)</li>
+                        <li>Zur eigenen Anbringung, ohne Montage</li>
+                    </ul>
+                </div>
+                <div class="service-card" data-reveal>
                     <span class="service-card__tagline">Auftritt im Netz</span>
                     <h3 class="service-card__title">Webdesign</h3>
                     <p class="service-card__text">Wir gestalten Websites, die zur gleichen visuellen Sprache wie Ihre
@@ -129,21 +164,20 @@
                         <li>Pflege &amp; Aktualisierung</li>
                     </ul>
                 </div>
-                <!-- <div class="service-card">
-                    <span class="service-card__tagline">Ihr Gedanke = Unser Anspruch</span>
-                    <h3 class="service-card__title"></h3>
-                    <p class="service-card__text">Wir schneiden Vinyl-, Transfer- und Spezialfolien für Textilien,
-                        Fahrzeuge, Schaufenster und Innenräume passgenau zu und bringen sie anwendungsfertig auf
-                        Transferfolie auf. Versandfertig verpackt, bereit für Ihre eigene Applikation.</p>
+                <div class="service-card" data-reveal>
+                    <span class="service-card__tagline">Vom Modell zum Teil</span>
+                    <h3 class="service-card__title">3D-Druck</h3>
+                    <p class="service-card__text">Wir drucken Einzelstücke und Kleinserien, vom praktischen Helfer bis
+                        zur Dekoration.</p>
                     <ul class="service-card__list">
-                        <li>Vinylfolie (Schneidplotter)</li>
-                        <li>Transferfolie &amp; Hotfix</li>
-                        <li>Zuschnitt für Fahrzeugbeschriftung</li>
-                        <li>Zuschnitt für Schaufensterbeschriftung</li>
-                        <li>Spiegelfolie &amp; Chrom-Optik</li>
-                        <li>Retroreflektierende Folie</li>
+                        <li>Kundenlogos &amp; Werbeartikel</li>
+                        <li>Halterungen &amp; Organizer</li>
+                        <li>Ersatz- und Reparaturteile</li>
+                        <li>Deko &amp; Skulpturen</li>
+                        <li>PLA &amp; PETG</li>
+                        <li>Mehrfarbdruck</li>
                     </ul>
-                </div> -->
+                </div>
             </div>
         </div>
     </section>
@@ -151,29 +185,29 @@
     <section id="techniken" class="techniques" aria-label="Techniken">
         <div class="container">
             <div class="techniques__layout">
-                <div class="techniques__intro-col">
+                <div class="techniques__intro-col" data-reveal>
                     <span class="techniques__eyebrow">Unsere Verfahren</span>
                     <h2 class="techniques__title">Technik im <em>Detail</em></h2>
                     <p class="techniques__intro">Jede Technik hat ihren Charakter. Wir beraten Sie, welche
                         Veredelungsmethode zu Ihrem Material, Ihrer Stückzahl und Ihrer Wirkabsicht passt.</p>
                 </div>
                 <div class="techniques__grid">
-                    <div class="technique-card">
+                    <div class="technique-card" data-reveal>
                         <span class="technique-card__icon">◈</span>
                         <h3 class="technique-card__name">Flex-Folie</h3>
                         <p class="technique-card__text">Dehnbare Vinylfolie für Sport- und Funktionskleidung</p>
                     </div>
-                    <div class="technique-card">
+                    <div class="technique-card" data-reveal>
                         <span class="technique-card__icon">◉</span>
                         <h3 class="technique-card__name">Flock-Folie</h3>
                         <p class="technique-card__text">Samtartige Textiloberfläche mit hoher Haptik</p>
                     </div>
-                    <div class="technique-card">
+                    <div class="technique-card" data-reveal>
                         <span class="technique-card__icon">◐</span>
-                        <h3 class="technique-card__name">Transferfolie</h3>
-                        <p class="technique-card__text">Komplexe Mehrfarb-Motive auf Knopfdruck</p>
+                        <h3 class="technique-card__name">Bleach-Design</h3>
+                        <p class="technique-card__text">Muster durch Bleichen. Jedes Stück ist ein Unikat.</p>
                     </div>
-                    <div class="technique-card">
+                    <div class="technique-card" data-reveal>
                         <span class="technique-card__icon">◑</span>
                         <h3 class="technique-card__name">Reflektiv</h3>
                         <p class="technique-card__text">Retroreflektierende Materialien für Sicherheits-Workwear</p>
@@ -208,20 +242,19 @@
     <section id="ueber-uns" class="about container" aria-label="Über uns">
         <div class="about__layout">
             <div class="about__content">
-                <span class="about__eyebrow">Über Janus Nova</span>
-                <h2 class="about__title">Wo Material <em>zur Botschaft</em> wird.</h2>
+                <span class="about__eyebrow" data-reveal>Über Janus Nova</span>
+                <h2 class="about__title" data-reveal>Wo Material <em>zur Botschaft</em> wird.</h2>
                 <div class="about__text">
-                    <span>Janus Nova steht für Veredelung und Haltung. Seit 2026 arbeiten wir im Raum Nordfriesland
+                    <span data-reveal>Janus Nova steht für Veredelung und Haltung. Seit 2026 arbeiten wir im Raum Nordfriesland
                         mit Betrieben, Vereinen, Hotels und Einzelpersonen zusammen.</span>
-                    <span>Unser Fokus liegt auf Textilveredelung und Webdesign. Keine Stickerei,
-                        kein klassischer Druck, keine Schilder- oder Lichtreklame.</span>
-                    <span>Janus blickt in zwei Richtungen gleichzeitig: zur Tradition des Handwerks und zur Präzision
+                    <span data-reveal>Unser Fokus liegt auf Textilveredelung, Folienzuschnitt, Webdesign und 3D-Druck. Keine Stickerei,
+                        kein klassischer Druck, keine Schilder- oder Lichtreklame und keine Montage.</span>
+                    <span data-reveal>Janus blickt in zwei Richtungen gleichzeitig: zur Tradition des Handwerks und zur Präzision
                         moderner Technologie. Nova steht für das Neue — jedes Projekt ist ein Anfang.</span>
                 </div>
                 <div class="about__facts">
-                    <span>Eigene Werkstatt · Nordfriesland</span>
-                    <span>Kurze Lieferzeiten · nach Absprache</span>
-                    <span>Ab 1 Stück · Mindestmenge</span>
+                    <span data-reveal>Eigene Werkstatt · Nordfriesland</span>
+                    <span data-reveal>Ab 1 Stück · Mindestmenge</span>
                 </div>
             </div>
         </div>
@@ -229,7 +262,7 @@
 
     <section id="kontakt" class="contact container" aria-label="Kontakt">
         <div class="contact__layout">
-            <div class="contact__info">
+            <div class="contact__info" data-reveal>
                 <span class="contact__eyebrow">Anfrage &amp; Kontakt</span>
                 <h2 class="contact__title">Ihr Projekt <em>beginnt hier.</em></h2>
                 <p class="contact__intro">Schildern Sie uns Ihr Vorhaben — wir melden uns zeitnah mit einer
@@ -249,7 +282,7 @@
                     </div>
                 </div>
             </div>
-            <form class="contact__form" id="contact-form">
+            <form class="contact__form" id="contact-form" data-reveal>
                 <label for="name">
                     <p>Name *</p>
                     <input type="text" id="name" name="name" placeholder="Ihr Name" required>
@@ -266,10 +299,12 @@
                     <p>Leistungsbereich *</p>
                     <select name="leistungsbereich" id="leistungsbereich" required>
                         <option value="">Bitte wählen</option>
-                        <option value="textilveredelung">Textilveredelung</option>
+                        <option value="Textilveredelung">Textilveredelung</option>
+                        <option value="Folienzuschnitt">Folienzuschnitt</option>
                         <option value="Webdesign">Webdesign</option>
-                        <option value="beides">Beides</option>
-                        <option value="offen">Noch offen</option>
+                        <option value="3D-Druck">3D-Druck</option>
+                        <option value="Mehrere Bereiche">Mehrere Bereiche</option>
+                        <option value="Noch offen">Noch offen</option>
                     </select>
                 </label>
                 <label for="message">

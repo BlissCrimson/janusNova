@@ -6,25 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impressum – Janus Nova</title>
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <!-- keep header/footer in sync with index.html -->
     <header>
         <div class="header__brand">
+            <img class="header__mark" src="/src/assets/logo.jpg" alt="" width="62" height="42">
+            <div>
             <p class="header__logo">Janus Nova</p>
-            <span class="header__tagline">Textilveredelung und Webdesign</span>
+            <span class="header__tagline">Textil · Folie · Web · 3D-Druck</span>
+            </div>
         </div>
         <nav>
-            <button class="button button__nav"><a href="/index.html#hero">Home</a></button>
-            <button class="button button__nav"><a href="/index.html#leistungen">Leistungen</a></button>
-            <button class="button button__nav"><a href="/index.html#techniken">Techniken</a></button>
-            <button class="button button__nav"><a href="/index.html#ueber-uns">Über uns</a></button>
-            <button class="button button__nav"><a href="/index.html#kontakt">Kontakt</a></button>
+            <a href="/index.html#hero">Home</a>
+            <a href="/index.html#leistungen">Leistungen</a>
+            <a href="/index.html#techniken">Techniken</a>
+            <a href="/index.html#ueber-uns">Über uns</a>
+            <a href="/index.html#kontakt">Kontakt</a>
         </nav>
+        <button class="nav__burger" type="button" aria-expanded="false" aria-label="Menü öffnen">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </header>
 
     <div id='generator_results'>
@@ -41,11 +46,8 @@
             <h3>Vertreten durch</h3>
             <p class='generator_user_input'>Matthias Tausch<br />
                 Geschäftsinhaber</p>
-            <h2>Hinweise zur Website</h2>
-            <h3>Urheberrechtliche Hinweise</h3>
-            <p class='generator_user_input'>[Bitte Informationen ergänzen]</p>
-            <h3>Verantwortlich für journalistisch-redaktionelle Inhalte</h3>
-            <p class='generator_user_input'>[Bitte Informationen ergänzen]</p>
+            <!-- <h2>Hinweise zur Website</h2> -->
+            
             <p><em>Dieses Impressum wurde mit Hilfe des <a href="https://www.activemind.de/generatoren/impressum/"
                         target="_blank" rel="noopener">Impressums-Generators der activeMind AG</a> erstellt (Version
                     2024-07-21).</em></p>

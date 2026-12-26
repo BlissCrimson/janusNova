@@ -19,7 +19,7 @@ export function initNav(): void {
   }
 
   if (header) {
-    const scrollThreshold = 60;
+    const scrollThreshold = 40;
     const toggleScrolledClass = () => {
       header.classList.toggle('scrolled', window.scrollY > scrollThreshold);
     };

@@ -3,44 +3,35 @@
 
 nav {
   @include flex-row;
-  gap: px-to-rem(28);
-
-  @include respond(md) {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: px-to-rem(8);
-    padding: px-to-rem(96) px-to-rem(24) px-to-rem(24);
-    background-color: var(--color-surface-alt);
-    border-bottom: 1px solid var(--color-border);
-    transform: translateY(-100%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-
-    &.is-open {
-      transform: translateY(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-  }
-}
-
-.button__nav {
-  background: transparent;
-  padding: 0;
+  gap: px-to-rem(6);
 
   a {
-    font-family: var(--font-body);
+    padding: px-to-rem(6) px-to-rem(14);
+    border-radius: px-to-rem(999);
     font-size: px-to-rem(14);
     color: var(--color-muted-light);
-    transition: color 0.2s ease;
+    transition: color 0.25s ease;
 
     &:hover {
-      color: var(--color-gold);
+      color: var(--color-fg);
+    }
+
+    &.is-active {
+      color: var(--color-on-accent);
+      background: var(--gradient-brand);
+    }
+  }
+
+  // Mobile: the menu opens inside the header
+  @include respond(md) {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    order: 1; // keeps the burger button next to the brand
+
+    &.is-open {
+      display: flex;
     }
   }
 }

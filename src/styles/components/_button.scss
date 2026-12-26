@@ -1,38 +1,37 @@
 @use '../abstracts' as *;
 
-.button {
-  border: none;
-  color: #8B8179;
+.button--primary,
+.button--outline {
+  display: inline-block;
+  padding: px-to-rem(14) px-to-rem(30);
+  font-family: var(--font-body);
+  font-size: px-to-rem(15);
+  font-weight: 500;
+  border-radius: px-to-rem(999);
+  border: 1px solid transparent;
   cursor: pointer;
-  background: transparent;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
 }
 
 .button--primary {
-  display: inline-block;
-  padding: px-to-rem(14) px-to-rem(28);
-  font-family: var(--font-body);
-  font-size: px-to-rem(14);
-  color: var(--color-bg);
-  background-color: var(--color-gold);
-  transition: background-color 0.2s ease;
+  color: var(--color-on-accent);
+  background: var(--gradient-brand);
 
   &:hover {
-    background-color: var(--color-gold-light);
+    box-shadow: 0 10px 30px rgba(45, 200, 220, 0.35);
   }
 }
 
 .button--outline {
-  display: inline-block;
-  padding: px-to-rem(14) px-to-rem(28);
-  font-family: var(--font-body);
-  font-size: px-to-rem(14);
   color: var(--color-fg);
-  background-color: transparent;
-  border: 1px solid var(--color-border);
-  transition: border-color 0.2s ease, color 0.2s ease;
+  background: transparent;
+  border-color: var(--color-border);
 
   &:hover {
-    border-color: var(--color-gold);
-    color: var(--color-gold);
+    border-color: var(--color-accent);
   }
 }

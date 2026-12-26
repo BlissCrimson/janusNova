@@ -10,3 +10,29 @@
     padding-inline: px-to-rem(20);
   }
 }
+
+// Text pages: Impressum and Datenschutz
+main > h1,
+#generator_results {
+  max-width: px-to-rem(860);
+  margin: px-to-rem(32) auto;
+  padding-inline: px-to-rem(24);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+
+  h2,
+  h3,
+  h4,
+  p,
+  ul {
+    margin-bottom: px-to-rem(12);
+  }
+
+  ul {
+    padding-left: px-to-rem(20);
+  }
+
+  a {
+    color: var(--color-accent);
+  }
+}
