@@ -70,3 +70,12 @@
 
 ## 2026-12-25 (Linie weicher)
 - components/scrollReveal.ts: sanfte Welle mit geringem Ausschlag statt weiter Schwünge; Stationen (components/_services.scss, index.html: .flow__dot) liegen an den Wendepunkten. Textschatten für Lesbarkeit in components/_reveal.scss.
+
+## 2026-12-27 (Doppelte Schriften entfernt)
+- public/assets/fonts/fraunces/ (4 woff2-Dateien) gelöscht: ungenutzt und byte-identisch mit src/assets/fonts/. Die Schriften bleiben über @font-face aus src/assets/fonts/ eingebunden.
+
+## 2026-12-27 (Suchmaschinenoptimierung)
+- index.html: Titel, Beschreibung, Canonical, Open Graph und JSON-LD (ProfessionalService); H1 enthält jetzt die Zeile "Werbeagentur für 3D-Druck, Textil, Folie & Web"; Hero-Texte mit deutschlandweitem Versand; 3D-Druck-Karte an erster Stelle; Partnerlink rel="sponsored nofollow".
+- impressum.html (lang="de") und datenschutz.html: Beschreibung und Canonical; in datenschutz.html zweite h1 zu h2.
+- src/styles/components/_hero.scss: Eyebrow innerhalb der H1 gestylt, Selektoren der Titelzeilen angepasst.
+- Neu: public/robots.txt, public/sitemap.xml, public/og-image.jpg.

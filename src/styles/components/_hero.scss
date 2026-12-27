@@ -44,6 +44,8 @@
   display: block;
   font-family: var(--font-body);
   font-size: px-to-rem(12);
+  font-weight: 400;
+  line-height: 1.6;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--color-accent);
@@ -78,16 +80,8 @@
     animation: hero-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
 
-  &:nth-child(2) > * {
+  & + & > * {
     animation-delay: 0.15s;
-  }
-
-  &:nth-child(3) {
-    position: relative;
-
-    > * {
-      animation-delay: 0.3s;
-    }
   }
 }
 
